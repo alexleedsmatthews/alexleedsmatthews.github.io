@@ -19,9 +19,10 @@
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* Spacing */
-  --gutter: 20px;
+  --gutter: 16px;
   --max: 1040px;
 }
+@media (min-width: 720px) { :root { --gutter: 24px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -76,47 +77,72 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; line-height: 1.25; }
 
 section { padding-block: 36px; }
 section + section { border-top: 1px solid var(--line); }
-/* Offset anchor jumps so headings aren't flush with the top edge */
-section[id] { scroll-margin-top: 16px; }
+/* Offset anchor jumps so headings land below the sticky bar */
+section[id] { scroll-margin-top: 52px; }
 
 /* --------------------------------------------------------------------------
-   Header + highlighted nav
+   Sticky header + highlighted nav
+   The bar sticks to the top while scrolling. Only the link for the section
+   you're reading gets the highlighter (set by js/nav.js). Without the
+   script, every link keeps its highlight.
    -------------------------------------------------------------------------- */
 .site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--paper);
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
-  padding-block: 22px 18px;
+  gap: 2px 16px;
+  padding-block: 9px;
   border-bottom: 1px solid var(--line);
+}
+/* Covers the phone's status-bar area above the sticky bar */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 6;
+  background: var(--paper);
 }
 
 .site-name {
-  font-size: 19px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav ul {
   display: flex;
-  gap: 18px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .site-nav a {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
   padding: 0 2px;
-  /* Highlighter stroke over the lower half of each word */
-  background-image: linear-gradient(transparent 52%, var(--marigold) 52%, var(--marigold) 90%, transparent 90%);
-  transition: background-image 0.15s;
+  white-space: nowrap;
 }
-.site-nav a:hover {
-  background-image: linear-gradient(transparent 20%, var(--marigold) 20%, var(--marigold) 90%, transparent 90%);
+/* Highlighter stroke over the lower half of the word */
+.site-nav a[aria-current],
+.site-nav a:hover,
+html:not(.js) .site-nav a {
+  background-image: linear-gradient(transparent 52%, var(--marigold) 52%, var(--marigold) 90%, transparent 90%);
+}
+
+@media (min-width: 720px) {
+  .site-header { padding-block: 10px; }
+  .site-name { font-size: 17px; }
+  .site-nav ul { gap: 18px; }
+  .site-nav a { font-size: 15px; }
 }
 
 /* --------------------------------------------------------------------------
