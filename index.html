@@ -22,7 +22,7 @@
         <ul>
           <li><a href="#graphics">Graphics</a></li>
           <li><a href="#writing">Writing</a></li>
-          <li><a href="#resume">Resumé</a></li>
+          <li><a href="resume.html">Resumé</a></li>
         </ul>
       </nav>
     </header>
@@ -38,133 +38,93 @@
         <p class="lead">I'm a Pulitzer-winning reporter with a passion for telling data-driven stories about policy and health. Currently, I'm a data reporter at <a href="https://grid.news">Grid</a>. I earned my masters' degrees in public health and journalism from UC Berkeley in May 2020. After graduating, I spent a year working on the New York Times' graphics desk, working primarily on coverage of the COVID-19 pandemic.</p>
       </section>
 
-      <!-- GRAPHICS
-           The first .tile is the lead graphic (full width).
-           The rest fill a 2-column grid. To add one, copy a whole <a class="tile">…</a> block. -->
-      <section id="graphics">
-        <h2 class="label">Graphics</h2>
-        <div class="graphics">
-          <a class="tile" href="https://www.grid.news/story/science/2022/09/13/a-historic-nursing-strike-in-minnesota-shows-the-cracks-in-the-healthcare-system-are-widening/">
+      <!-- WORK
+           One grid for everything. The filter buttons are plain links; CSS does
+           the filtering (see "Work grid" in css/style.css).
+           To add a piece, copy a whole <a class="card">…</a> block and set
+           data-type to "graphic" or "writing". Cards show in the order listed. -->
+      <section id="work" aria-label="Work">
+        <span class="anchor" id="all"></span>
+        <span class="anchor" id="graphics"></span>
+        <span class="anchor" id="writing"></span>
+        <ul class="filters" aria-label="Filter work">
+          <li><a href="#all">All work</a></li>
+          <li><a href="#graphics">Graphics</a></li>
+          <li><a href="#writing">Writing</a></li>
+        </ul>
+        <div class="work">
+          <a class="card" data-type="writing" href="https://www.grid.news/story/politics/2022/10/07/bidens-marijuana-possession-pardons-are-a-seismic-shift-in-cannabis-policy-reform-but-few-will-see-relief/">
+            <div class="ph"><img src="img/web/cannabis-pardons.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>Cannabis conviction expungements</h3>
+            <span class="src">Grid, October 2022.</span>
+          </a>
+          <a class="card" data-type="graphic" href="https://www.grid.news/story/science/2022/09/13/a-historic-nursing-strike-in-minnesota-shows-the-cracks-in-the-healthcare-system-are-widening/">
             <div class="ph"><img src="img/web/mn-nurses-strike.jpg" alt="" loading="lazy"></div>
+            <span class="type">Graphic</span>
             <h3>Minnesota nurses' strike</h3>
             <span class="src">Grid, September 2022.</span>
           </a>
-          <a class="tile" href="https://www.grid.news/story/politics/2022/08/17/what-liz-cheneys-loss-tells-us-about-the-lasting-influence-of-donald-trump/">
+          <a class="card" data-type="graphic" href="https://www.grid.news/story/politics/2022/08/17/what-liz-cheneys-loss-tells-us-about-the-lasting-influence-of-donald-trump/">
             <div class="ph"><img src="img/web/gop-primary-losers.jpg" alt="" loading="lazy"></div>
+            <span class="type">Graphic</span>
             <h3>GOP primary losers</h3>
             <span class="src">Grid, August 2022.</span>
           </a>
-          <a class="tile" href="https://www.grid.news/story/climate/2022/06/21/from-bad-refs-to-brain-eating-amoebas-how-climate-change-is-reshaping-warm-weather-sports/">
+          <a class="card" data-type="graphic" href="https://www.grid.news/story/climate/2022/06/21/from-bad-refs-to-brain-eating-amoebas-how-climate-change-is-reshaping-warm-weather-sports/">
             <div class="ph"><img src="img/web/sea-level-surf.jpg" alt="" loading="lazy"></div>
+            <span class="type">Graphic</span>
             <h3>Sea-level rise and surf spots</h3>
             <span class="src">Grid, June 2022</span>
           </a>
-          <a class="tile" href="https://www.grid.news/story/science/2022/06/06/qa-what-school-shootings-take-from-the-students-who-survive/">
+          <a class="card" data-type="graphic" href="https://www.grid.news/story/science/2022/06/06/qa-what-school-shootings-take-from-the-students-who-survive/">
             <div class="ph"><img src="img/web/gun-violence.jpg" alt="" loading="lazy"></div>
+            <span class="type">Graphic</span>
             <h3>The toll of gun violence</h3>
             <span class="src">Grid, June 2022</span>
           </a>
-        </div>
-      </section>
-
-      <!-- WRITING
-           To add a story, copy a whole <li>…</li> block. -->
-      <section id="writing">
-        <h2 class="label">Writing</h2>
-        <ul class="writing">
-          <li><a href="https://www.grid.news/story/politics/2022/10/07/bidens-marijuana-possession-pardons-are-a-seismic-shift-in-cannabis-policy-reform-but-few-will-see-relief/">
-            <span class="title">Cannabis conviction expungements</span><span class="meta">Grid, October 2022.</span></a></li>
-          <li><a href="https://www.grid.news/story/science/2022/05/02/nurses-are-not-ok-why-theyre-quitting-their-jobs-and-what-it-means-for-the-future-of-healthcare/">
-            <span class="title">Nursing workforce issues</span><span class="meta">Grid, May 2022.</span></a></li>
-          <li><a href="https://www.grid.news/story/politics/2022/05/10/your-ob-gyn-might-miss-out-on-critical-training-in-a-post-roe-world/">
-            <span class="title">OB-GYN training post-Roe</span><span class="meta">Grid, May 2022.</span></a></li>
-          <li><a href="https://www.grid.news/story/politics/2022/05/04/abortion-pills-could-ease-access-issues-if-roe-falls-republicans-are-already-targeting-them/">
-            <span class="title">Medication abortions</span><span class="meta">Grid, May 2022.</span></a></li>
-          <li><a href="https://www.nytimes.com/interactive/2021/02/04/us/capitol-arrests.html">
-            <span class="title">Capitol riot arrests</span><span class="meta">The New York Times, February 2021.</span></a></li>
-          <li><a href="https://www.nytimes.com/interactive/2020/09/21/us/covid-schools.html">
-            <span class="title">COVID-19 in K-12 schools</span><span class="meta">The New York Times, September 2021.</span></a></li>
-          <li><a href="https://www.nytimes.com/interactive/2020/us/states-reopen-map-coronavirus.html">
-            <span class="title">Mapping COVID-19 reopenings</span><span class="meta">The New York Times, 2020-2021.</span></a></li>
-          <li><a href="https://www.huffpost.com/entry/coronavirus-fulbright-scholars-return-to-us_n_5e87af7fc5b6e7d76c63b823">
-            <span class="title">Fulbright COVID-19 evacuations</span><span class="meta">Huffington Post, April 2020.</span></a></li>
-        </ul>
-      </section>
-
-      <!-- RESUMÉ -->
-      <section id="resume">
-        <h2 class="label">Resumé</h2>
-        <div class="resume">
-          <h3>Education</h3>
-          <p><strong>University of California, Berkeley</strong><br>August 2017 – May 2020 | Master of Journalism and Master of Public Health</p>
-          <p><strong>University of California, Berkeley</strong><br>August 2009 – May 2013 | B.A. Sociology</p>
-
-          <h3>Experience</h3>
-          <p><strong>Grid</strong><br><em>Data Reporter, December 2021 - Present</em></p>
-          <ul>
-            <li>Report data-driven daily and enterprise news stories, including visualizations like charts and maps.</li>
-            <li>Assist other reporters with data reporting and graphics.</li>
-          </ul>
-          <p><strong>U.S. News &amp; World Report</strong><br><em>Data Editor, March 2021 - November 2021</em></p>
-          <ul>
-            <li>Produce data-driven daily and enterprise news stories, including visualizations like charts and maps.</li>
-            <li>Manage data analysis and insights for government rankings projects.</li>
-            <li>Edit and assist news team members on data-driven reporting.</li>
-            <li>Supervise two data fellows in producing daily stories.</li>
-          </ul>
-          <p><strong>The New York Times</strong><br><em>News Assistant, August 2020 - March 2021<br>Freelance Data Reporter, May 2020 - August 2020</em></p>
-          <ul>
-            <li>Reported on COVID-19 pandemic as part of Pulitzer-winning investigative and graphics team coverage.
-              <ul>
-                <li>Cleaned data for the Times' historic <a href="https://www.nytimes.com/interactive/2020/05/24/us/us-coronavirus-deaths-100000.html">front page</a> featuring the names of 1,000 of the 100,000 people killed by coronavirus by May 2020.  .</li>
-                <li>Maintained ongoing map tracking reopenings, mask requirements and other public health measures in each state.</li>
-                <li>Tracked COVID-19 cases and deaths in schools, nursing homes, and more.</li>
-                <li>Beyond COVID-19 coverage, Assisted with investigative projects like this <a href="https://www.nytimes.com/interactive/2021/02/04/us/capitol-arrests.html">look</a> at the Jan. 6 rioters' charges</li>
-              </ul>
-            </li>
-          </ul>
-          <p><strong>UC Berkeley Labor Center</strong><br><em>Graduate Student Researcher, August - December 2019</em></p>
-          <ul>
-            <li>Compiled data and expert resources for series of <a href="https://laborcenter.berkeley.edu/rising-health-care-costs-in-california-a-worker-issue/">blog posts</a> on the affordability of employer-sponsored insurance in California.</li>
-          </ul>
-          <p><strong>Issue One</strong><br><em>Research Intern, June - August 2019</em></p>
-          <ul>
-            <li>Created <a href="https://www.issueone.org/wp-content/uploads/2019/11/Issue-One-Digital-Disaster-Report.pdf">report</a> on online political advertising using data from Google, Twitter and Facbook’s digital ad databases</li>
-            <li>Assisted with reports on FEC filing data.</li>
-          </ul>
-          <p><strong>Kaiser Health News</strong><br><em>Reporting Intern, May 2018 – August 2018</em></p>
-          <ul>
-            <li>Reported on California health policy and politics.</li>
-            <li>Assisted with election coverage, campaign finance analyses, breaking news and major investigative efforts.</li>
-          </ul>
-          <p><strong>Capitol Weekly</strong><br><em>Contributing Reporter, May 2013 - December 2013, October 2015 - May 2018</em></p>
-          <ul>
-            <li>Researched and reported on California politics and policy, producing in-depth news features, profiles, and breaking news.</li>
-          </ul>
-          <p><strong>Peace Corps Morocco</strong><br><em>Youth Development Volunteer, January 2014 - November 2015</em></p>
-          <ul>
-            <li>Completed over 300 hours of language and culture training.</li>
-            <li>Taught English and ran youth development projects, including girls’ soccer camp.</li>
-          </ul>
-
-          <h3>Skills</h3>
-          <ul>
-            <li>Writing</li>
-            <li>Interviewing</li>
-            <li>Coding: HTML, CSS, JavaScript.</li>
-            <li>Data analysis: Python, R, Microsoft Excel.</li>
-            <li>Data visualization: Altair, ggplot2, Datawrapper, Mapbox, QGIS.</li>
-            <li>Social Media: Facebook, Twitter, Snapchat, and Instagram.</li>
-            <li>Foreign languages: Fluent Moroccan Arabic and intermediate French.</li>
-            <li>Adobe Suite: InDesign, PhotoShop, Illustrator.</li>
-          </ul>
-
-          <h3>Other Activities</h3>
-          <ul>
-            <li>Volunteer editing for newspaper at San Quentin State Prison.</li>
-            <li>Teaching weightlifting and indoor cycling classes</li>
-            <li>Home-brewing beer.</li>
-          </ul>
+          <a class="card" data-type="writing" href="https://www.grid.news/story/science/2022/05/02/nurses-are-not-ok-why-theyre-quitting-their-jobs-and-what-it-means-for-the-future-of-healthcare/">
+            <div class="ph"><img src="img/web/nursing-workforce.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>Nursing workforce issues</h3>
+            <span class="src">Grid, May 2022.</span>
+          </a>
+          <a class="card" data-type="writing" href="https://www.grid.news/story/politics/2022/05/10/your-ob-gyn-might-miss-out-on-critical-training-in-a-post-roe-world/">
+            <div class="ph"><img src="img/web/obgyn-training.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>OB-GYN training post-Roe</h3>
+            <span class="src">Grid, May 2022.</span>
+          </a>
+          <a class="card" data-type="writing" href="https://www.grid.news/story/politics/2022/05/04/abortion-pills-could-ease-access-issues-if-roe-falls-republicans-are-already-targeting-them/">
+            <div class="ph"><img src="img/web/medication-abortions.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>Medication abortions</h3>
+            <span class="src">Grid, May 2022.</span>
+          </a>
+          <a class="card" data-type="writing" href="https://www.nytimes.com/interactive/2021/02/04/us/capitol-arrests.html">
+            <div class="ph"><img src="img/web/capitol-arrests.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>Capitol riot arrests</h3>
+            <span class="src">The New York Times, February 2021.</span>
+          </a>
+          <a class="card" data-type="writing" href="https://www.nytimes.com/interactive/2020/09/21/us/covid-schools.html">
+            <div class="ph"><img src="img/web/k12-covid.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>COVID-19 in K-12 schools</h3>
+            <span class="src">The New York Times, September 2021.</span>
+          </a>
+          <a class="card" data-type="writing" href="https://www.nytimes.com/interactive/2020/us/states-reopen-map-coronavirus.html">
+            <div class="ph"><img src="img/web/reopenings-map.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>Mapping COVID-19 reopenings</h3>
+            <span class="src">The New York Times, 2020-2021.</span>
+          </a>
+          <a class="card" data-type="writing" href="https://www.huffpost.com/entry/coronavirus-fulbright-scholars-return-to-us_n_5e87af7fc5b6e7d76c63b823">
+            <div class="ph"><img src="img/web/fulbright-evacuations.jpg" alt="" loading="lazy"></div>
+            <span class="type">Writing</span>
+            <h3>Fulbright COVID-19 evacuations</h3>
+            <span class="src">Huffington Post, April 2020.</span>
+          </a>
         </div>
       </section>
 
@@ -179,6 +139,5 @@
     </footer>
   </div>
 
-  <script src="js/nav.js"></script>
 </body>
 </html>
