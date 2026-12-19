@@ -1,0 +1,271 @@
+/* ==========================================================================
+   alexleedsmatthews.com
+   Layout: mobile first. Header, bio, graphics (one lead + a 2-column grid),
+   writing list, résumé, footer. Yellow is only ever a highlight.
+   ========================================================================== */
+
+:root {
+  /* Color */
+  --ink: #1d1d1b;        /* body text */
+  --muted: #66655e;      /* dates, outlets, captions */
+  --line: #e6e5df;       /* dividers */
+  --paper: #ffffff;      /* page background */
+  --tint: #f4f3ef;       /* image placeholder while loading */
+  --marigold: #f3b52a;   /* accents: highlighter, link underlines, focus */
+  --butter: #fbe9a6;     /* hover backgrounds */
+
+  /* Type */
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Spacing */
+  --gutter: 20px;
+  --max: 1040px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; line-height: 1.25; }
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--marigold); color: var(--ink); padding: 8px 12px;
+}
+.skip:focus { left: 8px; top: 8px; z-index: 10; }
+
+/* Section labels ("Graphics", "Writing", ...) */
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+section { padding-block: 36px; }
+section + section { border-top: 1px solid var(--line); }
+/* Offset anchor jumps so headings aren't flush with the top edge */
+section[id] { scroll-margin-top: 16px; }
+
+/* --------------------------------------------------------------------------
+   Header + highlighted nav
+   -------------------------------------------------------------------------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 22px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-name {
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0 2px;
+  /* Highlighter stroke over the lower half of each word */
+  background-image: linear-gradient(transparent 52%, var(--marigold) 52%, var(--marigold) 90%, transparent 90%);
+  transition: background-image 0.15s;
+}
+.site-nav a:hover {
+  background-image: linear-gradient(transparent 20%, var(--marigold) 20%, var(--marigold) 90%, transparent 90%);
+}
+
+/* --------------------------------------------------------------------------
+   About
+   -------------------------------------------------------------------------- */
+.about {
+  display: grid;
+  gap: 20px;
+}
+
+.about figure { margin: 0; max-width: 160px; }
+.about figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.about .lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+.about .lead a,
+.resume a {
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .about { grid-template-columns: 180px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .about figure { max-width: none; }
+  .about .lead { font-size: 20px; }
+}
+
+/* --------------------------------------------------------------------------
+   Graphics: first item is the lead, the rest fill a 2-column grid
+   -------------------------------------------------------------------------- */
+.graphics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 14px;
+}
+
+.tile {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  text-decoration: none;
+}
+
+.tile .ph {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--tint);
+  border: 1px solid var(--line);
+}
+.tile .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tile:hover .ph { outline: 3px solid var(--marigold); outline-offset: -3px; }
+
+.tile h3 { font-size: 15px; font-weight: 600; }
+.tile .src {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Lead graphic spans the full width */
+.tile:first-child { grid-column: 1 / -1; }
+.tile:first-child .ph { aspect-ratio: 16 / 10; }
+.tile:first-child h3 { font-size: 18px; }
+
+/* If the grid under the lead ends on an odd tile, let that tile span the
+   full width so it doesn't sit alone in half a row. */
+.tile:not(:first-child):last-child:nth-child(even) { grid-column: 1 / -1; }
+.tile:not(:first-child):last-child:nth-child(even) .ph { aspect-ratio: 16 / 10; }
+
+@media (min-width: 720px) {
+  .graphics { gap: 32px 24px; }
+  .tile h3 { font-size: 16px; }
+  .tile:first-child h3 { font-size: 20px; }
+  /* Wider, shorter crop for full-width images on bigger screens */
+  .tile:first-child .ph,
+  .tile:not(:first-child):last-child:nth-child(even) .ph { aspect-ratio: 2 / 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Writing list
+   -------------------------------------------------------------------------- */
+.writing { margin: 0; padding: 0; list-style: none; }
+
+.writing a {
+  display: grid;
+  gap: 2px;
+  padding: 14px 8px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.writing li:last-child a { border-bottom: 1px solid var(--line); }
+.writing a:hover { background: var(--butter); }
+
+.writing .title { font-size: 16px; font-weight: 500; }
+.writing .meta {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .writing a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: baseline;
+  }
+  .writing .title { font-size: 17px; }
+  .writing .meta { text-align: right; white-space: nowrap; }
+}
+
+/* --------------------------------------------------------------------------
+   Résumé
+   -------------------------------------------------------------------------- */
+.resume { max-width: 720px; }
+.resume h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+}
+.resume h3:first-child { margin-top: 0; }
+.resume p { margin: 0 0 8px; }
+.resume em { color: var(--muted); }
+.resume ul { margin: 0 0 22px; padding-left: 20px; }
+.resume ul ul { margin: 4px 0 0; }
+.resume li { margin-bottom: 4px; }
+.resume li::marker { color: var(--marigold); }
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-footer ul { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.site-footer a { color: var(--ink); text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
