@@ -134,8 +134,8 @@ body::before {
 /* Highlighter stroke over the lower half of the word */
 .site-nav a[aria-current],
 .site-nav a:hover,
-body:has(#graphics:target) .site-nav a[href$="#graphics"],
-body:has(#writing:target) .site-nav a[href$="#writing"] {
+html:not(.js) body:has(#graphics:target) .site-nav a[href$="#graphics"],
+html:not(.js) body:has(#writing:target) .site-nav a[href$="#writing"] {
   background-image: linear-gradient(transparent 52%, var(--marigold) 52%, var(--marigold) 90%, transparent 90%);
 }
 
@@ -182,13 +182,14 @@ body:has(#writing:target) .site-nav a[href$="#writing"] {
 }
 
 /* --------------------------------------------------------------------------
-   Work grid with filters (HTML + CSS only, no JavaScript)
+   Work grid with filters
 
    How the filters work: each filter button is a link to #all, #graphics or
-   #writing. Those ids are on invisible markers above the grid. When the
-   address ends in #graphics, that marker is the ":target", and the rules
-   below hide every card that isn't data-type="graphic". No hash, or #all,
-   shows everything.
+   #writing. js/filter.js catches the click, sets data-show on <body> and
+   animates the cards into place. If the script doesn't run, the CSS falls
+   back to ":target": those ids are on invisible markers above the grid, and
+   when the address ends in #graphics the rules below hide every card that
+   isn't data-type="graphic". No hash, or #all, shows everything.
 
    To add a piece, copy a whole <a class="card"> block in index.html and set
    data-type to "graphic" or "writing".
@@ -212,23 +213,32 @@ body:has(#writing:target) .site-nav a[href$="#writing"] {
   border: 1px solid var(--line);
   border-radius: 999px;
 }
+.filters a { transition: background-color .2s, border-color .2s; }
 .filters a:hover { background: var(--butter); border-color: var(--butter); }
 
 /* Active filter button */
-body:not(:has(#graphics:target, #writing:target)) .filters a[href="#all"],
-body:has(#graphics:target) .filters a[href="#graphics"],
-body:has(#writing:target) .filters a[href="#writing"] {
+.filters a[aria-current],
+html:not(.js) body:not(:has(#graphics:target, #writing:target)) .filters a[href="#all"],
+html:not(.js) body:has(#graphics:target) .filters a[href="#graphics"],
+html:not(.js) body:has(#writing:target) .filters a[href="#writing"] {
   background: var(--marigold);
   border-color: var(--marigold);
 }
 
 /* Hide the cards that don't match */
-body:has(#graphics:target) .card:not([data-type="graphic"]),
-body:has(#writing:target) .card:not([data-type="writing"]) {
+.js body[data-show="graphic"] .card:not([data-type="graphic"]):not(.leaving),
+.js body[data-show="writing"] .card:not([data-type="writing"]):not(.leaving),
+html:not(.js) body:has(#graphics:target) .card:not([data-type="graphic"]),
+html:not(.js) body:has(#writing:target) .card:not([data-type="writing"]) {
   display: none;
 }
 
+/* A card fading out while the others move into place */
+.card.leaving { position: absolute; pointer-events: none; }
+
 .work {
+  position: relative;
+  align-content: start;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 26px 14px;

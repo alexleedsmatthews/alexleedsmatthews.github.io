@@ -4,8 +4,10 @@ Personal portfolio, served by GitHub Pages from the `gh-pages` branch at https:/
 
 Plain HTML and CSS, no build step:
 
-- `index.html`: all page content
+- `index.html`: home page (bio and the filterable work grid)
+- `resume.html`: résumé page
 - `css/style.css`: all styles (colors and fonts are set at the top)
+- `js/filter.js`: animates the work grid filters (the filters still work without it)
 - `img/web/`: images used on the page
 - `CNAME`: tells GitHub Pages to use the custom domain. Don't delete it.
 
