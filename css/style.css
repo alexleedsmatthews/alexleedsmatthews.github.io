@@ -181,43 +181,6 @@ html:not(.js) body:has(#writing:target) .site-nav a[href$="#writing"] {
   .about .lead { font-size: 12px; }
 }
 
-/* Photo bubbles in the bio: hover (or tap) a name to see a small round photo.
-   In index.html: <span class="pop" tabindex="0">Name<img src="img/web/name.jpg" alt=""></span>
-   Photos work best as small squares (about 240px) with the face centered. */
-.pop {
-  position: relative;
-  cursor: default;
-  text-decoration: underline;
-  text-decoration-color: var(--marigold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-.pop img {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: calc(100% + 6px);
-  width: 96px;
-  height: 96px;
-  max-width: none;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--paper);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
-  opacity: 0;
-  transform: translate(-50%, 8px) scale(.5);
-  transform-origin: 50% 100%;
-  transition: opacity .15s, transform .2s cubic-bezier(.3, 1.4, .5, 1);
-  pointer-events: none;
-}
-.pop:hover img,
-.pop:focus img {
-  opacity: 1;
-  transform: translate(-50%, 0) scale(1);
-}
-.pop:focus { outline: none; }
-.pop:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-
 /* --------------------------------------------------------------------------
    Work grid with filters
 
