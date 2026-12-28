@@ -135,6 +135,7 @@ body::before {
 .site-nav a[aria-current],
 .site-nav a:hover,
 html:not(.js) body:has(#graphics:target) .site-nav a[href$="#graphics"],
+html:not(.js) body:has(#reporting:target) .site-nav a[href$="#reporting"],
 html:not(.js) body:has(#writing:target) .site-nav a[href$="#writing"] {
   background-image: linear-gradient(transparent 52%, var(--marigold) 52%, var(--marigold) 90%, transparent 90%);
 }
@@ -218,18 +219,21 @@ html:not(.js) body:has(#writing:target) .site-nav a[href$="#writing"] {
 
 /* Active filter button */
 .filters a[aria-current],
-html:not(.js) body:not(:has(#graphics:target, #writing:target)) .filters a[href="#all"],
+html:not(.js) body:not(:has(#graphics:target, #writing:target, #reporting:target)) .filters a[href="#all"],
 html:not(.js) body:has(#graphics:target) .filters a[href="#graphics"],
+html:not(.js) body:has(#reporting:target) .filters a[href="#reporting"],
 html:not(.js) body:has(#writing:target) .filters a[href="#writing"] {
   background: var(--marigold);
   border-color: var(--marigold);
 }
 
 /* Hide the cards that don't match */
-.js body[data-show="graphic"] .card:not([data-type="graphic"]):not(.leaving),
-.js body[data-show="writing"] .card:not([data-type="writing"]):not(.leaving),
-html:not(.js) body:has(#graphics:target) .card:not([data-type="graphic"]),
-html:not(.js) body:has(#writing:target) .card:not([data-type="writing"]) {
+.js body[data-show="graphic"] .card:not([data-type~="graphic"]):not(.leaving),
+.js body[data-show="reporting"] .card:not([data-type~="reporting"]):not(.leaving),
+.js body[data-show="writing"] .card:not([data-type~="writing"]):not(.leaving),
+html:not(.js) body:has(#graphics:target) .card:not([data-type~="graphic"]),
+html:not(.js) body:has(#reporting:target) .card:not([data-type~="reporting"]),
+html:not(.js) body:has(#writing:target) .card:not([data-type~="writing"]) {
   display: none;
 }
 

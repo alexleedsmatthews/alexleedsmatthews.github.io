@@ -13,14 +13,14 @@
   var EASE = "cubic-bezier(.2, .7, .2, 1)";  // fast start, gentle stop
 
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
-  var links = Array.prototype.slice.call(document.querySelectorAll('a[href="#all"], a[href="#graphics"], a[href="#writing"]'));
-  var types = { "#graphics": "graphic", "#writing": "writing" };
+  var links = Array.prototype.slice.call(document.querySelectorAll('a[href="#all"], a[href="#graphics"], a[href="#writing"], a[href="#reporting"]'));
+  var types = { "#graphics": "graphic", "#writing": "writing", "#reporting":"reporting" };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var current = null;
   var runs = 0;
 
   function visible(card) { return card.getClientRects().length > 0; }
-  function matches(card, type) { return !type || card.getAttribute("data-type") === type; }
+  function matches(card, type) { return !type || (" " + card.getAttribute("data-type") + " ").indexOf(" " + type + " ") !== -1; }
 
   // Shows the cards for a filter and highlights its button and menu link
   function setState(hash) {
